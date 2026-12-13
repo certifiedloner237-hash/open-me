@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency 2k Appeal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;overflow-x:hidden;background:#0f1a12;color:#f3fff5;font:17px/1.5 system-ui,sans-serif}
+main{max-width:480px;width:100%}
+.big{font-size:4.5rem;line-height:1.2}
+h1{font-size:clamp(1.8rem,8vw,2.6rem);color:#c6f34c;margin:8px 0 12px}
+table{width:100%;margin:16px 0;border-collapse:collapse;background:#ffffff0d;text-align:left}
+td{padding:8px 12px;border-bottom:1px solid #ffffff1a}
+td+td{text-align:right}
+button,a.btn{display:inline-block;font:inherit;font-weight:700;border:0;border-radius:99px;padding:14px 28px;margin:8px;cursor:pointer;text-decoration:none;background:#fff;color:#0f1a12}
+#yes,a.btn{background:#c6f34c;color:#0f1a12}
+#no{transition:left .2s,top .2s}
+#tease{min-height:3em;margin-top:10px}
+.m{position:fixed;top:-40px;font-size:1.6rem;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<main id="ask">
+<div class="big" id="face">🧎🏾</div>
+<h1>Abeg, send Drizzy 2k</h1>
+<p>A registered emergency. Audited by me.</p>
+<table>
+<tr><td>Cash at hand</td><td>0 FCFA</td></tr>
+<tr><td>Hunger (current liability)</td><td>Very high</td></tr>
+<tr><td>Assets</td><td>Fine face, vibes</td></tr>
+<tr><td><b>Amount needed</b></td><td><b>2,000 FCFA</b></td></tr>
+</table>
+<p id="tease">Your response is being recorded by my stomach.</p>
+<button id="yes">I go send 💸</button>
+<button id="no">I no get</button>
+</main>
+<main id="done" hidden>
+<div class="big">😭🙏🏾</div>
+<h1>A legend! A philanthropist!</h1>
+<p>Your name will be mentioned at my graduation. Your 2k has been booked as income before it even landed (my lecturer must not hear this).</p>
+<a class="btn" href="https://wa.me/237621505997?text=Chairman%2C%20I%20go%20send%20the%202k.%20Stop%20crying.%20%F0%9F%92%B8">Confirm on WhatsApp</a>
+</main>
+<script>
+const $=id=>document.getElementById(id),no=$('no'),yes=$('yes');
+const lines=['You no get? Check the other pocket.','I saw you buy data yesterday. Explain.','Remember that day I greeted you nicely? Exactly.','My stomach is now typing a complaint.','2k is small. Your heart is big. Allegedly.','I will pay back. The date is under review.','"I no get" has been rejected by the auditor.'];
+let n=0,last=0,won=false;
+function dodge(e){
+e.preventDefault();
+if(n>=lines.length){if(e.type==='click')win();return}
+if(Date.now()-last<350)return;
+last=Date.now();
+$('tease').textContent=lines[n++];
+$('face').textContent=['🧎🏾','🥺','😭'][n%3];
+yes.style.fontSize=1+n*.12+'rem';
+if(n===lines.length){no.removeAttribute('style');no.textContent='Okay, I go send';no.style.background='#c6f34c';return}
+no.style.position='fixed';no.style.margin='0';no.style.zIndex=2;
+no.style.left=12+Math.random()*(innerWidth-no.offsetWidth-24)+'px';
+no.style.top=12+Math.random()*(innerHeight-no.offsetHeight-24)+'px';
+}
+['pointerenter','pointerdown','click'].forEach(t=>no.addEventListener(t,dodge));
+function win(){
+if(won)return;won=true;
+$('ask').hidden=true;$('done').hidden=false;scrollTo(0,0);
+for(let i=0;i<60;i++){const s=document.createElement('span');s.className='m';s.textContent=['💸','💰','🙏🏾'][i%3];
+s.style.left=Math.random()*100+'vw';s.style.animationDuration=2+Math.random()*3+'s';s.style.animationDelay=Math.random()*2+'s';
+s.onanimationend=()=>s.remove();document.body.append(s)}
+}
+yes.onclick=win;
+</script>
+</body>
+</html>
